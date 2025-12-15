@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "Job Bid Autofill",
+  "description": "Quickly scan job application pages, pick fields, and fill them with saved profiles via a hotkey or in-page modal.",
+  "version": "0.1.0",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "toggle-panel": {
+      "suggested_key": {
+        "default": "Alt+A"
+      },
+      "description": "Toggle the autofill data/hotkey modal"
+    },
+    "fill-form": {
+      "suggested_key": {
+        "default": "Alt+Shift+F"
+      },
+      "description": "Fill the current page with the selected profile"
+    }
+  },
+  "action": {
+    "default_title": "Job Bid Autofill"
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  }
+}
